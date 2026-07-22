@@ -78,3 +78,7 @@ raw physical coordinate data once centered).
 - Batch the training loop properly (currently one point cloud per step for
   clarity; variable atom counts across a batch need padding/masking or a
   sparse graph batcher like PyG).
+
+  ## credits
+  - no stnkin LLM was used
+  -all credit goes TO MEEEE
