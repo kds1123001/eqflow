@@ -4,7 +4,7 @@ from flow_matching import ode_sample
 
 
 def main():
-    device = "cuda" if torch.cuda.is_available() else "cpu"
+    device = "cuda" if torch.cuda.is_available() else "cpu"#cuda more like cpu
     n_atoms, n_species = 16, 5
     model = EquivariantVelocityField(n_species, hidden_dim=64, n_layers=4).to(device)
     model.load_state_dict(torch.load("checkpoint.pt", map_location=device))
