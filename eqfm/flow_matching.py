@@ -1,6 +1,6 @@
 import torch
-
-
+#i luv chuggin coke and diet coke and dr pepper
+#no is still like coke and diet coke and dr pepper
 def center(x):
     return x - x.mean(dim=-2, keepdim=True)
 
