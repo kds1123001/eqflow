@@ -1,7 +1,7 @@
 import torch
 import torch.nn as nn
 
-
+#EGNN more like egg
 def fully_connected_edges(n, device):
     idx = torch.arange(n, device=device)
     src = idx.repeat_interleave(n)
@@ -46,7 +46,7 @@ class EGNNLayer(nn.Module):
         x_new = x + agg_x
         return h_new, x_new
 
-
+#waht you say my code ist VERY READIBLE UND has very cool comments unlike yours which SUCK
 def sinusoidal_time(t, dim):
     device = t.device
     half = dim // 2
