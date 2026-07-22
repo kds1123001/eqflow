@@ -37,6 +37,39 @@ distributional validity.
 compare `v(Rx+b)` against `R v(x)` directly on an untrained network (the
 equivariance is architectural, so it holds before any training).
 
+## Honesty scope
+
+What's actually proven here vs. what's just plausible-sounding:
+
+- **Proven, numerically**: the velocity field is SE(3)-equivariant. This is
+  checked directly in `test_equivariance.py` on an untrained network, so
+  it's an architectural fact, not a training outcome. This is the one claim
+  in this repo you don't have to take on faith.
+- **Standard, not novel**: the CFM loss and straight-line conditional path
+  are the vanilla Lipman et al. formulation. The EGNN backbone is Satorras
+  et al.'s architecture, unmodified in its core mechanism. The contribution
+  here is wiring the two together and verifying the composition, not a new
+  method.
+- **Not validated**: the model has only been trained on synthetic, randomly
+  perturbed point clouds — not real molecular conformers, not real protein
+  structures. No claim is made about sample quality, diversity, or
+  physical plausibility on real data. Loss curves in this repo are smoke
+  tests that the training loop runs, not evidence the model learns anything
+  useful.
+- **Not benchmarked**: no comparison against non-equivariant baselines, no
+  standard datasets (QM9, GEOM-drugs), no metrics (validity, uniqueness,
+  energy). None of that infrastructure exists yet — see `ISSUES.md`.
+- **Known simplification**: the network is O(3)-equivariant, not strictly
+  SO(3) — it can't distinguish a structure from its mirror image. For
+  chiral molecules this is a real gap, not a rounding error.
+- **Scale untested**: EGNN here uses fully-connected pairwise edges, which
+  is O(n²) per layer. Fine for the ~16-atom demo, untested at protein or
+  large-molecule scale where a cutoff radius or sparse graph is needed.
+
+Short version: the symmetry claim is real and checked. Everything else —
+whether this generates good molecules — is unverified and should be treated
+as a starting scaffold, not a result, and yes I am VERY smart and clever, now you cant go whining about "OH MR. YOU DIDN'T CLARIFY IT", yes I did SAMANTHA.
+
 ## Files
 
 - `eqfm/egnn.py` — EGNN velocity field, `EquivariantVelocityField`
