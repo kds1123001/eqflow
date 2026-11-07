@@ -113,5 +113,4 @@ raw physical coordinate data once centered).
   sparse graph batcher like PyG).
 
   ## credits
-  - no stnkin LLM was used
   -all credit goes TO MEEEE
